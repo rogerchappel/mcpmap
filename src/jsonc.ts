@@ -15,7 +15,8 @@ export function stripJsonComments(input: string): string {
       else if (char === quote) inString = false;
       continue;
     }
-    if (char === '"' || char === "'") {
+    // JSONC extends JSON with comments and trailing commas, not single-quoted strings.
+    if (char === '"') {
       inString = true;
       quote = char;
       output += char;
@@ -52,7 +53,7 @@ export function removeTrailingCommas(input: string): string {
       else if (char === quote) inString = false;
       continue;
     }
-    if (char === '"' || char === "'") {
+    if (char === '"') {
       inString = true;
       quote = char;
       output += char;

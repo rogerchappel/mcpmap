@@ -11,3 +11,14 @@ test('strips line and block comments while keeping URLs', () => {
 test('accepts trailing commas', () => {
   assert.deepEqual(parseJsonc('{"a":[1,2,],}', 'inline'), { a: [1, 2] });
 });
+
+test('rejects single-quoted strings even when comments or trailing commas are present', () => {
+  for (const source of ["{'a':1}", "{'a':1,}", "{'a':/* comment */1}"]) {
+    assert.throws(() => parseJsonc(source, 'inline'), (error: unknown) =>
+      error instanceof Error && 'code' in error && error.code === 'PARSE_ERROR');
+  }
+});
+
+test('does not treat comment markers or trailing commas inside JSON strings as syntax', () => {
+  assert.deepEqual(parseJsonc('{"text":"it\'s // content,}",}', 'inline'), { text: "it's // content,}" });
+});
