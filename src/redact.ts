@@ -1,4 +1,4 @@
-const SECRET_KEY_PATTERN = /(token|secret|password|passwd|apikey|api_key|auth|credential|private|bearer|session|cookie)/i;
+const SECRET_KEY_PATTERN = /(token|secret|password|passwd|api[_-]?key|auth|credential|private|bearer|session|cookie)/i;
 const SECRET_VALUE_PATTERN = /(sk-[a-z0-9_-]{12,}|gh[pousr]_[a-z0-9_]{20,}|xox[baprs]-[a-z0-9-]{10,}|Bearer\s+[a-z0-9._-]{12,}|[a-z0-9+/]{32,}={0,2})/i;
 
 export function looksSensitiveKey(key: string): boolean {
