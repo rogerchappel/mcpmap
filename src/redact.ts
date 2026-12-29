@@ -6,7 +6,7 @@ export function looksSensitiveKey(key: string): boolean {
 }
 
 export function looksSensitiveValue(value: string): boolean {
-  return SECRET_VALUE_PATTERN.test(value) || value.length > 80;
+  return SECRET_VALUE_PATTERN.test(value);
 }
 
 export function redactValue(key: string, value: unknown): string {
