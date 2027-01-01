@@ -30,6 +30,7 @@ export function stripJsonComments(input: string): string {
     if (char === '/' && next === '*') {
       i += 2;
       while (i < input.length && !(input[i] === '*' && input[i + 1] === '/')) i += 1;
+      if (i >= input.length) throw new McpmapError('Unterminated block comment', 'PARSE_ERROR');
       i += 1;
       output += ' ';
       continue;
